@@ -99,8 +99,6 @@ const Home = () => {
     });
   }, [blockList])
 
-  
-
   const handleUserSelect = (friend) => {
     const friendId= friend.adderId==data?.uid ? friend.reciverId : friend.adderId
     const friendName= friend.adderId==data?.uid ? friend.reciverName : friend.adderName
@@ -210,17 +208,17 @@ const Home = () => {
             <div
               key={i}
               onClick={()=>handleUserSelect(user)}
-              className={`p-3 md:p-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 active:bg-gray-100 `}
+              className={`p-3 md:p-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 ${roomuser?.id==(user?.adderId==data?.uid ? user?.reciverId : user?.adderId) && "bg-gray-100"} `}
             >
               <div className="flex items-center space-x-3">
                 <div className="relative">
                   <div className="w-10 h-10 md:w-12 md:h-12 bg-gray-400 rounded-full flex items-center justify-center text-white font-semibold text-sm md:text-base">
-                    {user.adderId==data?.uid ? user.adderName.charAt(0).toUpperCase() : user.reciverName.charAt(0).toUpperCase()}
+                    {user?.adderId==data?.uid ? user?.adderName?.charAt(0).toUpperCase() : user?.reciverName?.charAt(0).toUpperCase()}
                   </div>
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-semibold text-gray-900 truncate text-sm md:text-base">{user.adderId==data?.uid ? user.reciverName : user.adderName}</h3>
+                    <h3 className="font-semibold text-gray-900 truncate text-sm md:text-base">{user?.adderId==data?.uid ? user?.reciverName : user?.adderName}</h3>
                     {/* <span className="text-xs text-gray-500 whitespace-nowrap ml-2">{user.time}</span> */} <span onClick={()=>blockHandler(user)} className="bg-red-500 text-white text-xs rounded-full px-2 py-1 min-w-[20px] text-center flex-shrink-0">
                         Block
                       </span>
@@ -263,7 +261,7 @@ const Home = () => {
             )} */}
             <div className="relative">
               <div className="w-8 h-8 md:w-10 md:h-10 bg-gray-400 rounded-full flex items-center justify-center text-white font-semibold text-sm md:text-base">
-                {roomuser?.name.charAt(0).toUpperCase()}
+                {roomuser?.name?.charAt(0).toUpperCase()}
               </div>
             </div>
             <div>
@@ -316,6 +314,7 @@ const Home = () => {
               <input
                 type="text"
                 value={message}
+                onKeyDown={(e)=>e.key=="Enter" && sentMsgHandler()}
                 onChange={(e)=>setMessage(e.target.value)}
                 placeholder="Type a message"
                 className="w-full px-3 md:px-4 py-2 rounded-full bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm md:text-base"
